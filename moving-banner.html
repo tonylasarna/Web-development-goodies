@@ -1,0 +1,110 @@
+<style>
+/* Base styles for the ticker container, matched to the AMD Summit site */
+.new-ticker-container {
+    background: #1e1e1e;
+    color: white;
+    height: auto;
+    min-height: 90px; /* Doubled from 45px */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-left: 4px solid #fbc02d;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+}
+
+.new-ticker-content {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    white-space: nowrap;
+    animation: new-scroll-mobile 20s linear infinite;
+}
+
+.new-ticker-text {
+    font-size: 2rem; /* Doubled from 1rem */
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: max-content;
+    padding-left: 100vw;
+}
+
+.new-ticker-button {
+    color: #1e1e1e;
+    background-color: #fbc02d;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 16px 32px; /* Doubled from 8px 16px */
+    border-radius: 4px;
+    margin-left: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.new-ticker-button:hover {
+    background-color: #fce6a8;
+}
+
+.pulse-dot {
+    width: 16px; /* Doubled from 8px */
+    height: 16px; /* Doubled from 8px */
+    background-color: #fbc02d;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    margin-right: 12px;
+}
+
+/* Keyframe for the continuous scrolling animation */
+@keyframes new-scroll-mobile {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Pulse animation for the dot */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* Pause animation on hover */
+.new-ticker-container:hover .new-ticker-content {
+    animation-play-state: paused;
+}
+
+/* Media query for mobile */
+@media (max-width: 768px) {
+    .new-ticker-text {
+        font-size: 1.8rem; /* Doubled from 0.9rem */
+    }
+    .new-ticker-button {
+        padding: 12px 24px; /* Doubled from 6px 12px */
+        font-size: 1.8rem; /* Doubled from 0.9rem */
+    }
+    .new-ticker-container {
+        min-height: 80px; /* Doubled from 40px */
+    }
+}
+</style>
+
+<div class="new-ticker-container" role="status" aria-live="polite" aria-label="Important announcement">
+    <div class="new-ticker-content">
+        <div class="new-ticker-text">
+            <div class="pulse-dot" aria-hidden="true"></div>
+            Sponsorships are 98% SOLD OUT! Request Access Now to explore final opportunities.
+            <a href="/request-access/?utm_source=web&utm_medium=homepage-top-banner" class="new-ticker-button" target="_blank" rel="noopener noreferrer">Request Access</a>
+        </div>
+    </div>
+</div>
